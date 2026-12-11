@@ -2,10 +2,9 @@
 
 @theme {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 
-  --color-ink-950: #0b0d0e;
-  --color-ink-900: #111416;
+  --color-ink-950: #0c0d11;
+  --color-ink-900: #13151b;
   --color-ink-850: #161a1d;
   --color-ink-800: #1d2226;
   --color-ink-700: #2a3136;
@@ -14,8 +13,8 @@
   --color-ink-300: #b4bcc2;
   --color-ink-100: #e8ecef;
 
-  --color-accent: #34d399;
-  --color-accent-dim: #10b98126;
+  --color-accent: #8b9cf9;
+  --color-accent-dim: #8b9cf91f;
 }
 
 @layer base {
@@ -33,13 +32,6 @@
   }
 }
 
-.bg-grid {
-  background-image:
-    linear-gradient(to right, #ffffff08 1px, transparent 1px),
-    linear-gradient(to bottom, #ffffff08 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse at 50% 0%, black 30%, transparent 75%);
-}
 
 .reveal {
   opacity: 0;
@@ -51,15 +43,6 @@
   transform: none;
 }
 
-.caret {
-  animation: blink 1.1s steps(1) infinite;
-}
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -68,8 +51,5 @@
     opacity: 1;
     transform: none;
     transition: none;
-  }
-  .caret {
-    animation: none;
   }
 }

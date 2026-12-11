@@ -26,7 +26,7 @@ const year = new Date().getFullYear()
   <footer class="border-t border-ink-800">
     <div class="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-8 text-sm text-ink-500 sm:flex-row sm:justify-between">
       <p>© {{ year }} {{ profile.name }}</p>
-      <p class="font-mono text-xs">{{ t(ui.footer) }}</p>
+      <p class="text-xs">{{ t(ui.footer) }}</p>
     </div>
   </footer>
 </template>

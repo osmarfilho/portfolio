@@ -13,7 +13,7 @@ const { t } = useLocale()
     <ol class="relative space-y-10 border-l border-ink-800 pl-8">
       <li v-for="job in experience" :key="job.company + job.period.en" v-reveal class="relative">
         <span class="absolute top-1.5 -left-[37px] size-2.5 rounded-full bg-accent ring-4 ring-ink-950" aria-hidden="true" />
-        <p class="font-mono text-xs text-ink-500">{{ t(job.period) }}</p>
+        <p class="text-xs text-ink-500">{{ t(job.period) }}</p>
         <h3 class="mt-1 text-lg font-semibold text-ink-100">
           {{ t(job.role) }} <span class="text-accent">@ {{ job.company }}</span>
         </h3>
@@ -21,7 +21,7 @@ const { t } = useLocale()
       </li>
     </ol>
 
-    <h3 v-reveal class="mt-16 mb-6 font-mono text-sm text-ink-500">// {{ t(ui.education).toLowerCase() }}</h3>
+    <h3 v-reveal class="mt-16 mb-6 text-xs font-medium uppercase tracking-wider text-ink-500">{{ t(ui.education) }}</h3>
     <div
       v-for="item in education"
       :key="item.course.en"
@@ -32,7 +32,7 @@ const { t } = useLocale()
         <p class="font-semibold text-ink-100">{{ t(item.course) }}</p>
         <p class="text-sm text-ink-400">{{ item.school }}</p>
       </div>
-      <span class="font-mono text-xs text-accent">{{ t(item.status) }}</span>
+      <span class="text-xs text-accent">{{ t(item.status) }}</span>
     </div>
   </section>
 </template>

@@ -16,7 +16,7 @@ const { t } = useLocale()
       </div>
 
       <div v-reveal>
-        <h3 class="mb-5 font-mono text-sm text-ink-500">// {{ t(ui.stackTitle).toLowerCase() }}</h3>
+        <h3 class="mb-5 text-xs font-medium uppercase tracking-wider text-ink-500">{{ t(ui.stackTitle) }}</h3>
         <div class="space-y-6">
           <div v-for="group in stack" :key="group.group.en">
             <p class="mb-2.5 text-sm font-medium text-ink-100">{{ t(group.group) }}</p>
@@ -24,7 +24,7 @@ const { t } = useLocale()
               <li
                 v-for="item in group.items"
                 :key="item"
-                class="rounded-md border border-ink-800 bg-ink-900 px-2.5 py-1 font-mono text-xs text-ink-300"
+                class="rounded-md border border-ink-800 bg-ink-900 px-2.5 py-1 text-xs text-ink-300"
               >
                 {{ item }}
               </li>

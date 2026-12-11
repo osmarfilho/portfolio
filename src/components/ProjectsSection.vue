@@ -20,7 +20,7 @@ const fmt = (n: number) => n.toLocaleString(locale.value === 'pt' ? 'pt-BR' : 'e
         v-reveal
         class="group relative flex flex-col rounded-xl border border-ink-800 bg-ink-900/60 p-7 transition-all duration-300 hover:-translate-y-0.5 hover:border-ink-700 hover:bg-ink-900"
       >
-        <div class="mb-4 flex items-center justify-between gap-4 font-mono text-xs">
+        <div class="mb-4 flex items-center justify-between gap-4 text-xs">
           <span class="text-accent">{{ t(project.sector) }}</span>
           <span class="flex items-center gap-3 text-ink-500">
             <span v-if="project.commits" class="inline-flex items-center gap-1.5">
@@ -51,7 +51,7 @@ const fmt = (n: number) => n.toLocaleString(locale.value === 'pt' ? 'pt-BR' : 'e
           <li
             v-for="tech in project.stack"
             :key="tech"
-            class="rounded bg-ink-800 px-2 py-0.5 font-mono text-[11px] text-ink-300"
+            class="rounded bg-ink-800 px-2 py-0.5 text-[11px] text-ink-300"
           >
             {{ tech }}
           </li>

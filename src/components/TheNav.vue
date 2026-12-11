@@ -20,8 +20,8 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
     :class="scrolled || open ? 'border-b border-ink-800 bg-ink-950/85 backdrop-blur' : 'border-b border-transparent'"
   >
     <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-      <a href="#top" class="font-mono text-sm font-semibold text-ink-100">
-        <span class="text-accent">~/</span>{{ profile.name.toLowerCase().replace(' ', '-') }}
+      <a href="#top" class="text-sm font-semibold tracking-tight text-ink-100">
+        {{ profile.name }}<span class="text-accent">.</span>
       </a>
 
       <div class="hidden items-center gap-8 md:flex">
@@ -35,7 +35,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
         </a>
         <button
           type="button"
-          class="rounded-md border border-ink-700 px-2.5 py-1 font-mono text-xs text-ink-300 transition-colors hover:border-accent hover:text-accent"
+          class="rounded-md border border-ink-700 px-2.5 py-1 text-xs text-ink-300 transition-colors hover:border-accent hover:text-accent"
           :aria-label="locale === 'pt' ? 'Switch to English' : 'Mudar para português'"
           @click="toggle"
         >
@@ -46,7 +46,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
       <div class="flex items-center gap-3 md:hidden">
         <button
           type="button"
-          class="rounded-md border border-ink-700 px-2.5 py-1 font-mono text-xs text-ink-300"
+          class="rounded-md border border-ink-700 px-2.5 py-1 text-xs text-ink-300"
           @click="toggle"
         >
           {{ locale === 'pt' ? 'EN' : 'PT' }}

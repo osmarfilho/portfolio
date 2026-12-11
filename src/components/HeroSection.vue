@@ -1,16 +1,24 @@
 <script setup lang="ts">
 import { useLocale } from '../composables/useLocale'
-import { profile, stats, ui } from '../data/profile'
+import { education, experience, profile, stats, ui } from '../data/profile'
 import AppIcon from './AppIcon.vue'
 
 const { t } = useLocale()
+const current = experience[0]
+const degree = education[0]
+const focus = ['Laravel', 'Vue 3', 'TypeScript', 'Inertia', 'Tailwind CSS']
+
+const labels = {
+  current: { pt: 'Atualmente', en: 'Currently' },
+  degree: { pt: 'Formação', en: 'Education' },
+  focus: { pt: 'Foco', en: 'Focus' },
+}
 </script>
 
 <template>
   <section id="top" class="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
-    <div class="bg-grid pointer-events-none absolute inset-0" aria-hidden="true" />
     <div
-      class="pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[720px] -translate-x-1/2 rounded-full bg-accent/10 blur-[120px]"
+      class="pointer-events-none absolute -top-48 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-accent/10 blur-[140px]"
       aria-hidden="true"
     />
 
@@ -22,8 +30,8 @@ const { t } = useLocale()
           class="mb-6 inline-flex items-center gap-2 rounded-full border border-ink-800 bg-ink-900/70 px-3 py-1 text-xs text-ink-300"
         >
           <span class="relative flex size-2">
-            <span class="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:animate-none" />
-            <span class="relative inline-flex size-2 rounded-full bg-accent" />
+            <span class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:animate-none" />
+            <span class="relative inline-flex size-2 rounded-full bg-emerald-400" />
           </span>
           {{ t(ui.available) }}
         </p>
@@ -31,7 +39,7 @@ const { t } = useLocale()
         <h1 v-reveal class="text-5xl font-semibold tracking-tight text-ink-100 sm:text-6xl lg:text-7xl">
           {{ profile.name }}
         </h1>
-        <p v-reveal class="mt-3 font-mono text-lg text-accent">
+        <p v-reveal class="mt-3 text-lg font-medium text-accent">
           {{ t(profile.role) }}<span v-if="t(profile.location)" class="text-ink-500"> · {{ t(profile.location) }}</span>
         </p>
         <p v-reveal class="mt-7 max-w-xl text-xl leading-relaxed text-ink-100 sm:text-2xl">
@@ -58,22 +66,44 @@ const { t } = useLocale()
         </div>
       </div>
 
-      <div v-reveal class="rounded-xl border border-ink-800 bg-ink-900/80 shadow-2xl shadow-black/40 backdrop-blur">
-        <div class="flex items-center gap-1.5 border-b border-ink-800 px-4 py-3">
-          <span class="size-2.5 rounded-full bg-ink-700" />
-          <span class="size-2.5 rounded-full bg-ink-700" />
-          <span class="size-2.5 rounded-full bg-ink-700" />
-          <span class="ml-3 font-mono text-xs text-ink-500">zsh</span>
+      <aside v-reveal class="rounded-2xl border border-ink-800 bg-ink-900/70 p-7 shadow-2xl shadow-black/30 backdrop-blur">
+        <div class="flex items-center gap-4">
+          <div
+            class="flex size-16 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-accent to-sky-400 text-xl font-semibold text-ink-950"
+            aria-hidden="true"
+          >
+            {{ profile.name.split(' ').map((p) => p[0]).join('') }}
+          </div>
+          <div>
+            <p class="font-semibold text-ink-100">{{ profile.name }}</p>
+            <p class="text-sm text-ink-400">{{ t(profile.role) }}</p>
+          </div>
         </div>
-        <pre class="overflow-x-auto p-5 font-mono text-[13px] leading-7 text-ink-300"><span class="text-accent">$</span> whoami
-<span class="text-ink-100">{{ profile.name.toLowerCase().replace(' ', '.') }}</span>
-<span class="text-accent">$</span> cat stack.txt
-<span class="text-ink-100">laravel · vue · typescript</span>
-<span class="text-ink-100">inertia · tailwind · pest</span>
-<span class="text-accent">$</span> git log --author=osmar --oneline | wc -l
-<span class="text-ink-100">7392</span>
-<span class="text-accent">$</span> <span class="caret inline-block h-4 w-2 translate-y-0.5 bg-accent" /></pre>
-      </div>
+
+        <dl class="mt-7 space-y-5 border-t border-ink-800 pt-6 text-sm">
+          <div>
+            <dt class="text-xs font-medium uppercase tracking-wider text-ink-500">{{ t(labels.current) }}</dt>
+            <dd class="mt-1 text-ink-100">{{ t(current.role) }} · {{ current.company }}</dd>
+          </div>
+          <div>
+            <dt class="text-xs font-medium uppercase tracking-wider text-ink-500">{{ t(labels.degree) }}</dt>
+            <dd class="mt-1 text-ink-100">{{ t(degree.course) }}</dd>
+            <dd class="text-ink-400">{{ degree.school }}</dd>
+          </div>
+          <div>
+            <dt class="text-xs font-medium uppercase tracking-wider text-ink-500">{{ t(labels.focus) }}</dt>
+            <dd class="mt-2 flex flex-wrap gap-1.5">
+              <span
+                v-for="item in focus"
+                :key="item"
+                class="rounded-full border border-ink-700 px-2.5 py-0.5 text-xs text-ink-300"
+              >
+                {{ item }}
+              </span>
+            </dd>
+          </div>
+        </dl>
+      </aside>
     </div>
 
     <dl class="relative mx-auto mt-20 grid max-w-6xl grid-cols-3 gap-6 px-6">
