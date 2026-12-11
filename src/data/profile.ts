@@ -375,8 +375,8 @@ export const ui = {
   personal: { pt: 'pessoal', en: 'personal' },
   contactTitle: { pt: 'Vamos construir algo?', en: 'Let\'s build something?' },
   contactText: {
-    pt: 'Tem um produto para tirar do papel, um sistema antigo para modernizar ou uma vaga para dev full stack? Me manda uma mensagem.',
-    en: 'Have a product to get off the ground, an old system to modernise or a full stack role? Send me a message.',
+    pt: 'Tem um produto para tirar do papel, um sistema antigo para modernizar ou quer trocar uma ideia sobre Laravel e Vue? Me manda uma mensagem.',
+    en: 'Have a product to get off the ground, an old system to modernise, or just want to talk Laravel and Vue? Send me a message.',
   },
   copy: { pt: 'Copiar e-mail', en: 'Copy email' },
   copied: { pt: 'Copiado!', en: 'Copied!' },
