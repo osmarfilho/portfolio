@@ -337,8 +337,8 @@ export const experience: { period: Localized; company: string; role: Localized; 
     company: 'UNIFIP Centro Universitário',
     role: { pt: 'Desenvolvedor de Software (estágio)', en: 'Software Developer (internship)' },
     text: {
-      pt: 'Estágio remoto (Patos, PB) em desenvolvimento web com Next.js, TypeScript e Python, incluindo autenticação com JWT.',
-      en: 'Remote internship (Patos, Brazil) in web development with Next.js, TypeScript and Python, including JWT authentication.',
+      pt: 'Desenvolvimento do SIGECIPA, sistema de gestão das eleições da CIPA: interfaces em React, Next.js e TypeScript, integração com APIs REST e autenticação com JWT.',
+      en: 'Built SIGECIPA, an election management system for the workplace safety committee: React, Next.js and TypeScript interfaces, REST API integration and JWT authentication.',
     },
   },
 ]
@@ -350,7 +350,7 @@ export const education: { course: Localized; school: string; status: Localized }
       en: 'Associate degree in Systems Analysis and Development',
     },
     school: 'UNIFIP Centro Universitário',
-    status: { pt: 'Concluído', en: 'Completed' },
+    status: { pt: 'ago 2023 a jun 2026 · Concluído', en: 'Aug 2023 to Jun 2026 · Completed' },
   },
 ]
 
